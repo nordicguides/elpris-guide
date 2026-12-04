@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elprisguide – räkna ut din elkostnad och jämför elavtal</title>
+<meta name="description" content="Gratis elprisguide för Sverige. Räkna ut din elkostnad med energiskatt och moms, förstå skillnaden mellan fast, rörligt och timpris, och se hur elområdena påverkar priset.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <p class="brand">Nordic Guides</p>
+  </div>
+</header>
+
+<main class="inner">
+  <section class="hero">
+    <p class="eyebrow">Sverige · 2026</p>
+    <h1>Elprisguide</h1>
+    <p class="dek">Räkna ut elkostnaden och förstå elavtalet</p>
+    <p class="lead">Spotpriset på elbörsen är bara en del av det du betalar. Energiskatt, moms, påslag och nätavgift gör att den faktiska kostnaden ofta blir betydligt högre än siffran du ser i en prisapp. Här kan du räkna ut ungefär vad året kostar, jämföra två avtal sida vid sida och få en kort översikt över fast pris, rörligt pris, timpris och Sveriges fyra elområden. Aktuella spotpriser och en jämförelse av elavtal finns på <a href="https://el-app.se/elavtal/">El-app.se</a>.</p>
+  </section>
+
+  <section class="calc-wrap" aria-labelledby="calc-title">
+    <h2 id="calc-title">Räkna ut din elkostnad</h2>
+    <p>Kalkylatorn använder 2026 års energiskatt på 36,0 öre/kWh exklusive moms, enligt Skatteverket. I vissa kommuner i norra Sverige är skatten 9,6 öre lägre. Fyll i din årsförbrukning och avtalspris. Nätavgiften är valfri, men behövs om du vill se hela fakturan – den skiljer sig åt mellan nätbolagen och står på din nätfaktura.</p>
+
+    <form id="calc" class="calc" action="#" method="get">
+      <fieldset class="block">
+        <legend>Förbrukning och skatt</legend>
+        <div class="presets" role="group" aria-label="Typisk årsförbrukning">
+          <button type="button" class="chip" data-kwh="2000">Lägenhet · 2 000 kWh</button>
+          <button type="button" class="chip" data-kwh="5000">Villa utan elvärme · 5 000 kWh</button>
+          <button type="button" class="chip" data-kwh="12000">Villa med värmepump · 12 000 kWh</button>
+          <button type="button" class="chip" data-kwh="20000">Villa med elvärme · 20 000 kWh</button>
+        </div>
+        <div class="grid-2">
+          <label class="field">Årsförbrukning (kWh)
+            <input id="kwh" name="kwh" type="text" inputmode="decimal" min="0" step="100" value="5000" autocomplete="off">
+          </label>
+          <label class="check">
+            <input id="north" name="north" type="checkbox">
+            Lägre energiskatt i utvalda norrlandskommuner (26,4 öre/kWh exkl. moms)
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">Rörlig nätavgift (öre/kWh), valfritt
+            <input id="grid-var" name="grid-var" type="text" inputmode="decimal" min="0" step="0.1" value="" placeholder="Från nätfakturan" autocomplete="off">
+          </label>
+          <label class="field">Fast nätavgift (kr/mån), valfritt
+            <input id="grid-fix" name="grid-fix" type="text" inputmode="decimal" min="0" step="1" value="" placeholder="Från nätfakturan" autocomplete="off">
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="compare">
+        <fieldset class="block deal">
+          <legend>Avtal A</legend>
+          <label class="field">Elpris (öre/kWh, exkl. moms)
+            <input id="a-price" name="a-price" type="text" inputmode="decimal" min="0" step="0.1" value="80" autocomplete="off">
+          </label>
+          <label class="field">Påslag (öre/kWh, exkl. moms)
+            <input id="a-markup" name="a-markup" type="text" inputmode="decimal" min="0" step="0.1" value="8" autocomplete="off">
+          </label>
+          <label class="field">Månadsavgift elhandel (kr, exkl. moms)
+            <input id="a-fee" name="a-fee" type="text" inputmode="decimal" min="0" step="1" value="39" autocomplete="off">
+          </label>
+        </fieldset>
+        <fieldset class="block deal">
+          <legend>Avtal B <span class="optional">(jämförelse)</span></legend>
+          <label class="field">Elpris (öre/kWh, exkl. moms)
+            <input id="b-price" name="b-price" type="text" inputmode="decimal" min="0" step="0.1" value="110" autocomplete="off">
+          </label>
+          <label class="field">Påslag (öre/kWh, exkl. moms)
+            <input id="b-markup" name="b-markup" type="text" inputmode="decimal" min="0" step="0.1" value="0" autocomplete="off">
+          </label>
+          <label class="field">Månadsavgift elhandel (kr, exkl. moms)
+            <input id="b-fee" name="b-fee" type="text" inputmode="decimal" min="0" step="1" value="0" autocomplete="off">
+          </label>
+        </fieldset>
+      </div>
+
+      <p id="status" class="status" role="status"></p>
+      <div id="results" class="results"></div>
+      <p class="fine">Siffrorna är en kalkyl, inte en offert. Elpriset fyller du i själv – till exempel månadens rörliga pris eller ett fast avtalspris. Momsen är 25 procent och läggs på elhandel, energiskatt och eventuell nätavgift.</p>
+    </form>
+  </section>
+
+  <article>
+    <h2>Vad består elkostnaden av?</h2>
+    <p>En typisk svensk elräkning är egentligen två fakturor, eller två avsnitt på samma räkning: en för elhandeln och en för elnätet. Elhandelsbolaget är det företag du själv kan välja, och det är där avtalet sitter. Elnätsbolaget äger ledningarna där du bor och går inte att byta så länge du inte flyttar.</p>
+    <ul>
+      <li><strong>Elhandel</strong> – priset per kilowattimme, bolagets påslag och en eventuell månadsavgift.</li>
+      <li><strong>Elnät</strong> – en fast abonnemangsavgift plus en rörlig överföringsavgift per kWh.</li>
+      <li><strong>Energiskatt</strong> – en statlig punktskatt per kWh, som tas ut av nätbolaget.</li>
+      <li><strong>Moms</strong> – 25 procent på summan av el, nät och skatt. Du betalar alltså moms även på skatten.</li>
+    </ul>
+    <p>Det är därför ett lågt spotpris inte automatiskt betyder en låg faktura. För 2026 är energiskatten 36,0 öre per kWh exklusive moms, eller 45,0 öre inklusive moms. I utvalda kommuner i Norrbottens, Västerbottens och Jämtlands län, samt några kommuner i Västernorrland, Gävleborg, Dalarna och Värmland, är skatten 9,6 öre lägre. Byter du elhandelsbolag ändras inte skatten – den styrs av var du bor.</p>
+
+    <h2>Sveriges fyra elområden</h2>
+    <p>Sedan 2011 är Sverige indelat i fyra elområden: SE1 Luleå, SE2 Sundsvall, SE3 Stockholm och SE4 Malmö. Spotpriset sätts för varje område för sig på elbörsen Nord Pool, och skillnaderna kan vara stora när överföringen söderut når sitt tak. Ett hushåll i SE4 betalar därför ofta mer för själva elen än ett hushåll med samma förbrukning i SE2, även om avtalet i övrigt ser likadant ut.</p>
+    <p>Elområdet följer din anläggningsadress och går inte att välja bort. Däremot kan du anpassa avtalet efter läget: i områden med kraftiga svängningar ger ett fast pris mer förutsägbarhet, medan ett timprisavtal lönar sig främst om du kan flytta förbrukning till billiga timmar. En översikt över <a href="https://el-app.se/elomraden/">Sveriges elområden</a> och hur de påverkar priset finns på El-app.se, och är ett bra underlag innan du väljer rörligt pris eller timpris.</p>
+
+    <h2>Fast, rörligt eller timpris?</h2>
+    <p>De tre vanligaste avtalsformerna svarar på olika behov. Det finns inte ett evigt givet vinnare – det beror på hur mycket el du använder, hur stor prisskillnad du tål och om du kan styra när du förbrukar elen.</p>
+    <h3>Rörligt månadspris</h3>
+    <p>Priset följer ett månadsmedel av spotpriset i ditt elområde, plus påslag och moms. Historiskt har rörligt pris ofta varit billigare över tid, men du vet inte fakturans storlek förrän månaden är slut. När på dygnet du använder elen spelar i regel ingen roll.</p>
+    <h3>Timpris eller kvartspris</h3>
+    <p>Här betalar du Nord Pools pris för de timmar eller kvartar då du faktiskt använder elen, plus påslag. Det kan löna sig om du laddar elbil, kör värmepump eller tvättar när priset är lågt. Utan möjlighet att flytta förbrukning är vinsten ofta liten, och en dyr toppnota kan äta upp hela fördelen.</p>
+    <h3>Fast pris</h3>
+    <p>Du låser kilowattimmepriset under en avtalsperiod, till exempel ett år. Det ger en jämnare kostnad och skydd mot prishopp, men du betalar typiskt en premie för tryggheten. Om marknadspriset sjunker under perioden kan du inte räkna med att följa med ner. Läs alltid vad som händer när bindningstiden tar slut, så att avtalet inte går över i ett dyrt tillsvidarepris.</p>
+    <p>Oavsett typ ska du jämföra hela kostnaden – pris, påslag och månadsavgift – utifrån din egen förbrukning. Ett lågt öre-pris med hög fast avgift blir dyrt i en lägenhet, medan samma avgift spelar mindre roll i en eluppvärmd villa. På <a href="https://el-app.se/elavtal/">sidan för elavtal hos El-app.se</a> kan du jämföra aktuella avtal utan att skapa ett konto.</p>
+
+    <h2>Så undviker du dyra fällor</h2>
+    <ol class="tips">
+      <li>Stanna inte på anvisningspriset. Om du aldrig har valt avtal hamnar du ofta på ett betydligt dyrare standardpris från det anvisade bolaget.</li>
+      <li>Jämför års- eller månadskostnad, inte bara öre per kWh. Räkna in månadsavgiften med kalkylatorn ovan.</li>
+      <li>Se upp för lockpriser med noll kronor i påslag de första månaderna. Kontrollera vad ordinarie villkor är när kampanjen är slut.</li>
+      <li>Ett timprisavtal kräver att du faktiskt styr förbrukningen. Annars är ett vanligt rörligt avtal oftast enklare.</li>
+      <li>Nätavgiften kan du inte förhandla bort, men du kan fortfarande sänka den rörliga delen genom att använda mindre el – särskilt i en villa med elvärme.</li>
+      <li>När du flyttar, säg upp eller flytta avtalet i tid. Ett glömt avtal på en tom bostad kan ge både onödig förbrukning och extra avgifter.</li>
+      <li>Bytet av elhandelsbolag är i sig gratis och sköts oftast av det nya bolaget, men en bindningstid kan ge en lösensumma om du går ur i förtid.</li>
+    </ol>
+
+    <h2>Vanliga frågor</h2>
+    <div class="faq">
+      <details>
+        <summary>Hur hög är energiskatten på el 2026?</summary>
+        <p>Skattesatsen är 36,0 öre per kWh exklusive moms, vilket blir 45,0 öre inklusive 25 procent moms. I vissa kommuner i norra Sverige gäller ett avdrag på 9,6 öre, så att skatten landar på 26,4 öre exklusive moms (33,0 öre inklusive moms). Uppgifterna följer Skatteverket för år 2026.</p>
+      </details>
+      <details>
+        <summary>Vilket elområde tillhör jag?</summary>
+        <p>Elområdet styrs av adressen på din elanläggning: SE1 i norr kring Luleå, SE2 kring Sundsvall, SE3 kring Stockholm och SE4 i söder kring Malmö. Du ser området på fakturan eller hos ditt nätbolag. Det går inte att välja ett annat område för att få ett lägre spotpris.</p>
+      </details>
+      <details>
+        <summary>Vad är skillnaden mellan elhandel och elnät?</summary>
+        <p>Elhandeln är själva elen du köper, och där kan du välja bolag och avtal. Elnätet är ledningarna fram till bostaden. Nätbolaget och nätavgiften följer adressen och byts inte när du byter elavtal.</p>
+      </details>
+      <details>
+        <summary>Hur mycket el gör ett vanligt hushåll av med?</summary>
+        <p>En lägenhet utan elvärme ligger ofta kring 2 000 kWh per år. En villa utan elvärme kan ligga omkring 5 000 kWh, en villa med värmepump kring 10 000–15 000 kWh och en eluppvärmd villa ofta kring 20 000 kWh eller mer. Siffrorna är schabloner – din egen årsförbrukning står på fakturan och är det värde kalkylatorn ska utgå från.</p>
+      </details>
+      <details>
+        <summary>Var ser jag dagens elpris och jämför avtal?</summary>
+        <p>På El-app.se kan du både följa <a href="https://el-app.se/elpris/idag/">dagens elpris</a> timme för timme och jämföra elavtal. Tjänsten är gratis och kräver inget konto.</p>
+      </details>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="inner">
+    <p>Elprisguiden är ett oberoende, gratis hjälpmedel från Nordic Guides. Den är inte en offert och inte knuten till ett enskilt elbolag. Energiskatten avser 2026 och är hämtad från Skatteverket.</p>
+  </div>
+</footer>
+<script src="calc.js"></script>
+</body>
+</html>
